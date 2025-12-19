@@ -1,0 +1,139 @@
+/* --- TITANIUM & OBSIDIAN TECH PALETTE --- */
+:root {
+    /* New refined colors */
+    --accent-blue: #00d2ff;     /* Futuristic Cyan Pulse */
+    --accent-glow: rgba(0, 210, 255, 0.4);
+    --titanium: #e0e0e0;       /* Metallic White/Silver */
+    --obsidian: #0a0c10;       /* Deep Space Blue-Black */
+    --surface-glass: rgba(255, 255, 255, 0.05);
+    --border-light: rgba(255, 255, 255, 0.12);
+    --bg-gradient: radial-gradient(circle at top right, #1a1e26 0%, #0a0c10 100%);
+}
+
+/* --- BASE RESET --- */
+body {
+    background: var(--bg-gradient); 
+    color: var(--titanium); 
+    font-family: 'Inter', sans-serif; [cite: 18]
+    overflow-x: hidden; [cite: 20]
+    min-height: 100vh;
+}
+
+/* Typography [cite: 17, 18] */
+.accent-text { 
+    color: var(--accent-blue) !important; 
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+.sync-font { 
+    font-family: 'Syncopate', sans-serif; 
+    text-transform: uppercase; 
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+/* --- NAVIGATION [cite: 10, 25] --- */
+.navbar {
+    background-color: rgba(10, 12, 16, 0.85) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-light);
+    padding: 18px 0;
+}
+
+.btn-return {
+    color: var(--text-muted); [cite: 39]
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: 0.4s;
+    border: 1px solid transparent;
+}
+
+.btn-return:hover { 
+    color: var(--accent-blue); 
+    border-bottom: 1px solid var(--accent-blue);
+}
+
+/* --- DASHBOARD COMPONENTS [cite: 15, 35] --- */
+.stat-card {
+    background: linear-gradient(145deg, #13171f, #0a0c10);
+    border: 1px solid var(--border-light);
+    padding: 2.5rem 1.5rem;
+    border-radius: 24px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 10px 10px 20px #050608, -5px -5px 15px #1a1e26;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+
+/* Visualizer Bars */
+.visualizer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    height: 45px;
+    margin-top: 15px;
+}
+
+.bar {
+    width: 5px;
+    background: linear-gradient(to top, var(--accent-blue), #92fe9d);
+    border-radius: 10px;
+    transition: height 0.4s ease;
+}
+
+/* Glassmorphism Panel [cite: 17] */
+.glass-panel {
+    background: var(--surface-glass);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--border-light);
+    padding: 2.5rem;
+    border-radius: 30px;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* --- INTERACTIVE ELEMENTS --- */
+.form-check-input {
+    width: 3.8em;
+    height: 1.8em;
+    cursor: pointer;
+    background-color: #1a1e26;
+    border: 1px solid var(--border-light);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent-blue);
+    border-color: #92fe9d;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Status Indicators */
+.status-online { 
+    color: #92fe9d; 
+    font-weight: 800; 
+    font-size: 0.75rem; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.status-offline { 
+    color: #ff4b2b; 
+    font-weight: 800; 
+    font-size: 0.75rem; 
+    text-transform: uppercase;
+}
+
+/* --- RESPONSIVENESS [cite: 20, 24] --- */
+@media (max-width: 991px) {
+    .display-4 { font-size: 2.2rem; }
+}
+
+@media (max-width: 768px) {
+    .glass-panel { padding: 1.5rem; }
+    .stat-card { padding: 1.8rem; }
+}

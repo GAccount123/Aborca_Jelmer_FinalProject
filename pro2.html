@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCA | Task Manager Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent-cyan: #00d2ff;
+            --accent-green: #00ff88;
+            --bg-obsidian: #0a0c10;
+            --surface: #161b22;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #e6edf3;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Nav */
+        .navbar {
+            background: rgba(10, 12, 16, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sync-title {
+            font-family: 'Syncopate', sans-serif;
+            color: var(--accent-cyan);
+            letter-spacing: 2px;
+            font-size: 1rem;
+        }
+
+        /* Container */
+        .glass-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        /* Inputs */
+        .form-control {
+            background: #0d1117 !important;
+            border: 1px solid var(--border) !important;
+            color: white !important;
+            border-radius: 12px !important;
+            padding: 12px 20px;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-cyan) !important;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2) !important;
+        }
+
+        .btn-add {
+            background: var(--accent-cyan);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            padding: 0 25px;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover { transform: scale(1.05); background: #00b8e6; }
+
+        /* Task Items */
+        .task-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.4s ease;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .task-item.completed {
+            border-color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.03);
+        }
+
+        .task-text { flex-grow: 1; margin-right: 15px; transition: 0.3s; }
+        .completed .task-text { text-decoration: line-through; opacity: 0.5; color: var(--accent-green); }
+
+        /* Action Buttons */
+        .action-btns { display: flex; gap: 8px; }
+        
+        .btn-action {
+            border: none;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-done { color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .btn-done:hover { background: var(--accent-green); color: black; }
+        
+        .btn-del { color: #ff4b2b; border: 1px solid #ff4b2b; }
+        .btn-del:hover { background: #ff4b2b; color: white; }
+
+        /* Confirmation Overlay */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .confirm-box {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div class="confirm-box">
+            <h5 class="mb-3">Delete Task?</h5>
+            <p class="text-secondary small mb-4">This action cannot be undone. Are you sure?</p>
+            <div class="d-flex gap-2">
+                <button class="btn btn-secondary w-100" id="cancelDel">Cancel</button>
+                <button class="btn btn-danger w-100" id="confirmDel">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar mb-5">
+        <div class="container d-flex justify-content-between">
+            <a href="index.html" class="text-secondary text-decoration-none small">← DASHBOARD</a>
+            <span class="sync-title">Task Manager Pro</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="glass-container">
+                    <h2 class="fw-bold mb-4">Project Workspace</h2>
+                    
+                    <div class="input-group mb-5">
+                        <input type="text" id="taskInput" class="form-control" placeholder="Enter task objective...">
+                        <button class="btn btn-add ms-2" id="addBtn">ADD TASK</button>
+                    </div>
+
+                    <div id="taskList">
+                        </div>
+
+                    <div class="mt-5 pt-4 border-top border-secondary d-flex justify-content-between align-items-center">
+                        <div class="small text-secondary">
+                            Active Tasks: <span id="taskCount" class="text-white fw-bold">0</span>
+                        </div>
+                        <div id="currentTime" class="small gold-text opacity-75"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const taskInput = document.getElementById('taskInput');
+            const addBtn = document.getElementById('addBtn');
+            const taskList = document.getElementById('taskList');
+            const taskCount = document.getElementById('taskCount');
+            const overlay = document.getElementById('overlay');
+            const confirmDel = document.getElementById('confirmDel');
+            const cancelDel = document.getElementById('cancelDel');
+
+            let count = 0;
+            let taskToDelete = null;
+
+            // Clock
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('currentTime').innerText = now.toLocaleTimeString();
+            }, 1000);
+
+            function addTask() {
+                const val = taskInput.value.trim();
+                if(!val) return;
+
+                const id = Date.now();
+                const item = document.createElement('div');
+                item.className = 'task-item';
+                item.id = `task-${id}`;
+                item.innerHTML = `
+                    <span class="task-text">${val}</span>
+                    <div class="action-btns">
+                        <button class="btn-action btn-done">COMPLETE</button>
+                        <button class="btn-action btn-del">REMOVE</button>
+                    </div>
+                `;
+
+                // Logic: Done
+                item.querySelector('.btn-done').addEventListener('click', () => {
+                    item.classList.toggle('completed');
+                    const isComp = item.classList.contains('completed');
+                    item.querySelector('.btn-done').innerText = isComp ? 'UNDO' : 'COMPLETE';
+                });
+
+                // Logic: Delete Verification
+                item.querySelector('.btn-del').addEventListener('click', () => {
+                    taskToDelete = item;
+                    overlay.style.display = 'flex';
+                });
+
+                taskList.prepend(item);
+                taskInput.value = '';
+                updateCounter(1);
+            }
+
+            // Modal Controls
+            confirmDel.onclick = () => {
+                if(taskToDelete) {
+                    taskToDelete.style.transform = 'translateX(50px)';
+                    taskToDelete.style.opacity = '0';
+                    setTimeout(() => {
+                        taskToDelete.remove();
+                        updateCounter(-1);
+                        overlay.style.display = 'none';
+                    }, 300);
+                }
+            };
+
+            cancelDel.onclick = () => overlay.style.display = 'none';
+
+            function updateCounter(amt) {
+                count += amt;
+                taskCount.innerText = count;
+            }
+
+            addBtn.onclick = addTask;
+            taskInput.onkeypress = (e) => { if(e.key === 'Enter') addTask(); };
+        });
+    </script>
+</body>
+</html>

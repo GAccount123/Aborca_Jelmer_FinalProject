@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCA | Smart Home Systems</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #F5E6AD;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --bg-black: #060606;
+            --surface: #111111;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .gold-text { color: var(--gold) !important; }
+        .sync-font { font-family: 'Syncopate', sans-serif; text-transform: uppercase; }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px var(--gold-glow);
+        }
+
+        /* Animated Visualizer */
+        .visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            height: 40px;
+            margin-top: 15px;
+        }
+
+        .bar {
+            width: 6px;
+            background: var(--gold);
+            border-radius: 3px;
+            transition: height 0.3s ease;
+        }
+
+        /* Sidebar Glass */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 24px;
+        }
+
+        /* Custom Switch */
+        .form-check-input {
+            width: 3.5em;
+            height: 1.7em;
+            cursor: pointer;
+            background-color: #333;
+            border-color: #444;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--gold);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .status-online { color: #00ff88; font-weight: 700; font-size: 0.8rem; letter-spacing: 1px; }
+        .status-offline { color: #ffcc00; font-weight: 700; font-size: 0.8rem; letter-spacing: 1px; }
+
+        .btn-return {
+            color: #888;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .btn-return:hover { color: var(--gold); }
+
+        hr { opacity: 0.1; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar mb-5">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="btn-return" href="index.html">← RETURN TO CORE PORTFOLIO</a>
+            <span class="badge rounded-pill px-3 py-2" style="background: rgba(212, 175, 55, 0.1); color: var(--gold); border: 1px solid var(--gold);">SECURE CONNECTION</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="text-center mb-5">
+            <h6 class="gold-text sync-font mb-2" style="font-size: 0.7rem; letter-spacing: 4px;">System Integrated [cite: 32]</h6>
+            <h1 class="display-4 fw-bold mb-3">Smart Dashboard</h1>
+            <div class="mx-auto" style="width: 50px; height: 3px; background: var(--gold);"></div>
+        </header>
+
+        <div class="row g-4">
+            <aside class="col-lg-4">
+                <div class="glass-panel h-100 shadow-sm">
+                    <h5 class="sync-font gold-text mb-4" style="font-size: 0.9rem;">Module Overview [cite: 31]</h5>
+                    <p class="small text-secondary mb-4" style="line-height: 1.8;">
+                        This interface represents a high-performance IoT management system. It showcases mastery in 
+                        <strong>Asynchronous JavaScript</strong> and <strong>Semantic HTML5</strong> structure[cite: 10, 34].
+                    </p>
+                    
+                    <div class="p-3 rounded-3 mb-4" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border);">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="small text-secondary">STATION</span>
+                            <span class="small gold-text fw-bold">JCA-ALPHA [cite: 2]</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="small text-secondary">UPTIME</span>
+                            <span class="small text-white" id="uptimeDisplay">00:00:00</span>
+                        </div>
+                    </div>
+
+                    <h5 class="sync-font text-white-50 mb-3" style="font-size: 0.7rem;">Developer Logs</h5>
+                    <div id="systemLogs" class="small text-secondary" style="font-size: 0.75rem; font-family: monospace;">
+                        > System initialized...<br>
+                        > Handshake complete...
+                    </div>
+                </div>
+            </aside>
+
+            <section class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="stat-card shadow">
+                            <h6 class="text-secondary small sync-font mb-4" style="font-size: 0.6rem;">Climate Control</h6>
+                            <h2 class="display-4 fw-bold gold-text" id="tempDisplay">22.4°C</h2>
+                            <div class="visualizer" id="tempViz">
+                                </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="stat-card shadow">
+                            <h6 class="text-secondary small sync-font mb-4" style="font-size: 0.6rem;">Grid Energy</h6>
+                            <h2 class="display-4 fw-bold gold-text" id="powerDisplay">1.12kW</h2>
+                            <div class="visualizer" id="powerViz">
+                                </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="glass-panel border-gold d-flex justify-content-between align-items-center shadow">
+                            <div>
+                                <h5 class="mb-1 sync-font fw-bold" style="font-size: 0.9rem;">Main Infrastructure Power</h5>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div id="statusPulse" style="width: 8px; height: 8px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 10px #00ff88;"></div>
+                                    <small id="statusLabel" class="status-online text-uppercase">Operational [cite: 31]</small>
+                                </div>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="powerToggle" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="text-center py-5 mt-5 border-top border-secondary">
+        <p class="text-secondary small" style="letter-spacing: 2px;">&copy; 2025 JELMER C. ABORCA | IT ELECTIVE 4 [cite: 2, 41]</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tempVal = document.getElementById('tempDisplay');
+            const powerVal = document.getElementById('powerDisplay');
+            const toggle = document.getElementById('powerToggle');
+            const label = document.getElementById('statusLabel');
+            const pulse = document.getElementById('statusPulse');
+            const uptime = document.getElementById('uptimeDisplay');
+            
+            // Generate Visualizer Bars
+            const createBars = (id) => {
+                const container = document.getElementById(id);
+                for(let i=0; i<10; i++) {
+                    const bar = document.createElement('div');
+                    bar.className = 'bar';
+                    bar.style.height = Math.random() * 100 + '%';
+                    container.appendChild(bar);
+                }
+            };
+            createBars('tempViz');
+            createBars('powerViz');
+
+            // Uptime Timer
+            let seconds = 0;
+            setInterval(() => {
+                if (toggle.checked) {
+                    seconds++;
+                    let hrs = Math.floor(seconds / 3600).toString().padStart(2, '0');
+                    let mins = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+                    let secs = (seconds % 60).toString().padStart(2, '0');
+                    uptime.innerText = `${hrs}:${mins}:${secs}`;
+                }
+            }, 1000);
+
+            // Simulation Loop
+            setInterval(() => {
+                if (toggle.checked) {
+                    // Update Numbers
+                    const randomTemp = (Math.random() * (24 - 21) + 21).toFixed(1);
+                    const randomPower = (Math.random() * (1.9 - 0.8) + 0.8).toFixed(2);
+                    tempVal.innerText = `${randomTemp}°C`;
+                    powerVal.innerText = `${randomPower}kW`;
+
+                    // Animate Visualizers
+                    document.querySelectorAll('.bar').forEach(bar => {
+                        bar.style.height = Math.random() * 100 + '%';
+                    });
+                }
+            }, 2000);
+
+            // Power Control Logic
+            toggle.addEventListener('change', () => {
+                if (toggle.checked) {
+                    label.innerText = "Operational [cite: 31]";
+                    label.className = "status-online";
+                    pulse.style.background = "#00ff88";
+                    pulse.style.boxShadow = "0 0 10px #00ff88";
+                    tempVal.style.opacity = "1";
+                    powerVal.style.opacity = "1";
+                } else {
+                    label.innerText = "System Standby";
+                    label.className = "status-offline";
+                    pulse.style.background = "#ffcc00";
+                    pulse.style.boxShadow = "0 0 10px #ffcc00";
+                    tempVal.innerText = "--°C";
+                    powerVal.innerText = "0.00kW";
+                    tempVal.style.opacity = "0.2";
+                    powerVal.style.opacity = "0.2";
+                    document.querySelectorAll('.bar').forEach(b => b.style.height = '10%');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
